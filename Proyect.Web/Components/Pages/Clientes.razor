@@ -1,0 +1,79 @@
+﻿@page "/clientes"
+
+<h3>Clientes</h3>
+
+@if (clientes == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-hover table-bordered align-middle table-striped">
+        <thead class= "table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cliente in clientes)
+            {
+                <tr>
+                    <td>@cliente.Id</td>
+                    <td>@cliente.Nombre</td>
+                    <td>@cliente.Apellido</td>
+                    <td>@cliente.Email</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-2"
+                                @onclick="() => Editar(cliente)">
+                            Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm"
+                                @onclick="() => Eliminar(cliente)">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<button class="btn btn-success mb-3" @onclick="NuevoCliente">
+    <i class="bi bi-plus-lg"></i> Nuevo cliente
+</button>
+
+@if (mostrarFormulario)
+{
+    <EditForm Model="clienteForm" OnValidSubmit="Guardar">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <InputText class="form-control" @bind-Value="clienteForm.Nombre" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Apellido</label>
+                    <InputText class="form-control" @bind-Value="clienteForm.Apellido" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <InputText class="form-control" @bind-Value="clienteForm.Email" />
+                </div>
+
+                <button class="btn btn-primary me-2" type="submit">
+                    Guardar
+                </button>
+
+                <button class="btn btn-secondary" type="button" @onclick="Cancelar">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </EditForm>
+}

@@ -24,14 +24,9 @@ namespace Proyect.Web.Model.Seeders
             maria.Email = "";
             clientes.Add(maria);
 
-            //cale pal profe jejeje
-            Cliente juan = new Cliente(id:3, nombre: "Juan", string apellido: "Martinez", string email:"");
-            {
-                Id = 3,
-                Nombre = "Juan",
-                Apellido = "Martinez",
-                Email = ""
-            };
+            Cliente juan = new Cliente(id:3, nombre: "Juan",apellido: "Martinez");
+            clientes.Add(juan);
+
             return clientes;
         }
     }
