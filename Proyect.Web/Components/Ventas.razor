@@ -1,0 +1,116 @@
+﻿@page "/ventas"
+
+@using Proyect.Web.Model.Entities
+@using System.Linq
+
+<h3>Venta</h3>
+
+<div class="mb-3">
+    <label><strong>ID Venta:</strong></label>
+    <span>@venta.Id</span>
+</div>
+
+<div class="mb-3">
+    <label><strong>Fecha:</strong></label>
+    <span>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</span>
+</div>
+
+<h5>Cliente</h5>
+<select @bind="venta.ClienteId">
+    <option value="0">Seleccione cliente</option>
+    @foreach (var c in clientes)
+    {
+        <option value="@c.Id">@c.Nombre</option>
+    }
+</select>
+
+<hr />
+
+<h5>Agregar producto</h5>
+<select @bind="productoId">
+    <option value="0">Seleccione producto</option>
+    @foreach (var p in productos)
+    {
+        <option value="@p.Id">@p.Nombre (@p.Precio)</option>
+    }
+</select>
+
+<input type="number" @bind="cantidad" placeholder="Cantidad" />
+<button @onclick="AgregarProducto">Agregar</button>
+
+<hr />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Importe</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in venta.Detalles)
+        {
+            <tr>
+                <td>@productos.First(p => p.Id == d.ProductoId).Nombre</td>
+                <td>@d.Cantidad</td>
+                <td>@d.PrecioUnitario</td>
+                <td>@d.Importe</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Total: @venta.Total</h4>
+
+@code {
+    List<Cliente> clientes = new()
+    {
+        new Cliente{ Id=1, Nombre="Pepe"},
+        new Cliente{ Id=2, Nombre="Maria"}
+    };
+
+    List<Producto> productos = new()
+    {
+        new Producto{ Id=1, Nombre="Laptop", Precio=1500},
+        new Producto{ Id=2, Nombre="Mouse", Precio=25},
+        new Producto{ Id=3, Nombre="Teclado", Precio=45}
+    };
+
+    Venta venta = new();
+    int productoId;
+    int cantidad;
+
+    void AgregarProducto()
+    {
+        if (productoId == 0 || cantidad <= 0)
+            return;
+
+        var producto = productos.First(p => p.Id == productoId);
+
+        var detalle = new VentaDetalle
+        {
+            ProductoId = producto.Id,
+            Cantidad = cantidad,
+            PrecioUnitario = producto.Precio
+        };
+
+        venta.Detalles.Add(detalle);
+
+        venta.SubTotal = venta.Detalles.Sum(x => x.Importe);
+        venta.Impuestos = venta.SubTotal * 0.16m;
+        venta.Total = venta.SubTotal + venta.Impuestos;
+
+
+        cantidad = 0;
+        productoId = 0;
+
+       
+    }
+}
+<hr />
+
+<h5>Subtotal: @venta.SubTotal</h5>
+<h5>IVA (16%): @venta.Impuestos</h5>
+<h4>Total: @venta.Total</h4>
