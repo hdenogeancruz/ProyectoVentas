@@ -24,7 +24,7 @@ namespace Proyect.Web.Model.Seeders
             maria.Email = "";
             clientes.Add(maria);
 
-            Cliente juan = new Cliente(id:3, nombre: "Juan",apellido: "Martinez");
+            Cliente juan = new Cliente(id: 3, nombre: "Juan", apellido: "Martinez");
             clientes.Add(juan);
 
             return clientes;

@@ -1,0 +1,68 @@
+﻿@page "/productos"
+
+<h3>Productos</h3>
+
+@if (productos == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-hover table-bordered align-middle table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var producto in productos)
+            {
+                <tr>
+                    <td>@producto.Id</td>
+                    <td>@producto.Nombre</td>
+                    <td>@producto.Precio</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-2"
+                                @onclick="() => Editar(producto)">
+                            Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm"
+                                @onclick="() => Eliminar(producto)">
+                            Eliminar
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<button class="btn btn-success mb-3" @onclick="NuevoProducto">
+     Nuevo producto
+</button>
+
+@if (mostrarFormulario)
+{
+    <EditForm Model="productoForm" OnValidSubmit="Guardar">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label>Nombre</label>
+                    <InputText class="form-control" @bind-Value="productoForm.Nombre" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Precio</label>
+                    <InputNumber class="form-control" @bind-Value="productoForm.Precio" />
+                </div>
+
+                <button class="btn btn-primary me-2" type="submit">Guardar</button>
+                <button class="btn btn-secondary" type="button" @onclick="Cancelar">Cancelar</button>
+            </div>
+        </div>
+    </EditForm>
+}
