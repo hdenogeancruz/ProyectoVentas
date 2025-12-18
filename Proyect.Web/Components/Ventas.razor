@@ -103,14 +103,32 @@
         venta.Total = venta.SubTotal + venta.Impuestos;
 
 
+
         cantidad = 0;
         productoId = 0;
 
+
        
     }
+
+    void FinalizarVenta()
+    {
+        // Aquí solo simulamos que la venta se finaliza
+        Console.WriteLine("Venta finalizada");
+        Console.WriteLine($"ClienteId: {venta.ClienteId}");
+        Console.WriteLine($"Total: {venta.Total}");
+
+        // Reiniciar la venta para una nueva
+        venta = new Venta(); 
+    }
+
 }
 <hr />
 
 <h5>Subtotal: @venta.SubTotal</h5>
 <h5>IVA (16%): @venta.Impuestos</h5>
 <h4>Total: @venta.Total</h4>
+
+<button class="btn btn-primary" @onclick="FinalizarVenta">
+    Finalizar venta
+</button>
